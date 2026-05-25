@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ManiGame</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="workspace">
+      <section class="conversation" aria-label="Agent conversation">
+        <header>
+          <strong>ManiGame</strong>
+          <span id="runtime-status">Checking runtime...</span>
+        </header>
+        <label class="session-picker">
+          Session
+          <select id="session-select">
+            <option value="">No active session</option>
+          </select>
+        </label>
+        <div id="messages" class="messages"></div>
+        <form id="prompt-form" class="prompt-form">
+          <textarea id="prompt" rows="4" placeholder="Describe the game you want to generate"></textarea>
+          <button type="submit">Generate</button>
+        </form>
+      </section>
+      <section class="canvas-shell" aria-label="Generated game preview">
+        <div class="toolbar">
+          <button id="pause" type="button" disabled>Pause</button>
+          <button id="resume" type="button" disabled>Resume</button>
+          <span id="session-status">No session</span>
+        </div>
+        <div id="preview-host" class="preview-host">
+          <div class="empty-state">Generated preview will appear here.</div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

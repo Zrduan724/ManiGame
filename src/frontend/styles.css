@@ -1,0 +1,239 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #eceff4;
+  background: #0f1117;
+  font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 34vw) minmax(520px, 1fr);
+  min-height: 100vh;
+}
+
+.conversation {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-right: 1px solid #292e3a;
+  min-width: 0;
+}
+
+.conversation header,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #292e3a;
+}
+
+.session-picker {
+  display: grid;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #292e3a;
+  color: #aab2c0;
+  font-size: 12px;
+}
+
+select {
+  min-width: 0;
+  color: #eceff4;
+  background: #151924;
+  border: 1px solid #303746;
+  padding: 8px;
+}
+
+.conversation header span,
+.toolbar span {
+  color: #aab2c0;
+  font-size: 12px;
+}
+
+.messages {
+  overflow: auto;
+  padding: 14px;
+}
+
+.message {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #2f3544;
+  background: #171b24;
+}
+
+.message.user {
+  border-color: #315b72;
+  background: #13212a;
+}
+
+.runtime-stage {
+  display: grid;
+  gap: 8px;
+}
+
+.runtime-stage.done {
+  border-color: #2f5f4c;
+}
+
+.runtime-stage.failed {
+  border-color: #8a3a3a;
+  background: #261719;
+}
+
+.stage-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #60a5fa;
+}
+
+.runtime-stage.done .stage-dot {
+  background: #34d399;
+}
+
+.runtime-stage.failed .stage-dot {
+  background: #f87171;
+}
+
+.stage-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stage-state {
+  color: #aab2c0;
+  font-size: 12px;
+}
+
+.stage-details {
+  color: #aab2c0;
+  font-size: 12px;
+}
+
+.stage-details summary {
+  cursor: pointer;
+}
+
+.stage-details pre {
+  max-height: 220px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 10px;
+  border: 1px solid #29303d;
+  background: #10131a;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prompt-form {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid #292e3a;
+}
+
+textarea,
+button {
+  font: inherit;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  color: #eceff4;
+  background: #151924;
+  border: 1px solid #303746;
+  padding: 10px;
+}
+
+button {
+  border: 1px solid #3a4354;
+  background: #252c3a;
+  color: #f8fafc;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.canvas-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.preview-host {
+  position: relative;
+  min-height: 0;
+  background: #11141d;
+}
+
+.preview-host iframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 49px);
+  border: 0;
+  background: #10131a;
+}
+
+.empty-state {
+  height: calc(100vh - 49px);
+  display: grid;
+  place-items: center;
+  color: #8c95a6;
+}
+
+.debug-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.debug-overlay.active {
+  pointer-events: auto;
+}
+
+.editable-box {
+  position: absolute;
+  border: 2px solid #7dd3fc;
+  background: rgba(125, 211, 252, .14);
+  color: #e0f2fe;
+  font-size: 11px;
+  padding: 3px 5px;
+  cursor: grab;
+}
+
+.editable-box.dragging {
+  cursor: grabbing;
+  border-color: #facc15;
+  background: rgba(250, 204, 21, .18);
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(260px, 42vh) 1fr;
+  }
+
+  .conversation {
+    border-right: 0;
+    border-bottom: 1px solid #292e3a;
+  }
+}
